@@ -233,7 +233,7 @@ public:
                 {
                     if (me->GetVictim()->GetHealth() > 0) // Check if the zombie is alive
                     {
-                        me->ModifyHealth(int32(me->GetMaxHealth() * 0.05f)); // Heal for 5% of max health
+                        me->ModifyHealth(int32(me->GetMaxHealth() * 0.03f)); // Heal for 5% of max health
                         Talk(EMOTE_DEVOURS_ALL);
                         Unit::DealDamage(me, me->GetVictim(), me->GetVictim()->GetHealth(), nullptr, DIRECT_DAMAGE, SPELL_SCHOOL_MASK_NORMAL, nullptr, false); // Kill the zombie
                         return; // leave it to skip DoMeleeAttackIfReady

@@ -169,18 +169,18 @@ public:
         {
             return false;
         }
-        if (mapid == MAP_ZUL_GURUB && !sIndividualProgression->hasPassedProgression(player, PROGRESSION_BLACKWING_LAIR))
-        {
-            return false;
-        }
+        //if (mapid == MAP_ZUL_GURUB && !sIndividualProgression->hasPassedProgression(player, PROGRESSION_BLACKWING_LAIR))
+        //{
+        //    return false;
+        //}
         if (mapid == MAP_AQ_40 && !sIndividualProgression->hasPassedProgression(player, PROGRESSION_PRE_AQ))
         {
             return false;
         }
-        if (mapid == MAP_AQ_20 && !sIndividualProgression->hasPassedProgression(player, PROGRESSION_PRE_AQ))
-        {
-            return false;
-        }
+        //if (mapid == MAP_AQ_20 && !sIndividualProgression->hasPassedProgression(player, PROGRESSION_PRE_AQ))
+        //{
+        //    return false;
+        //}
         if (mapid == MAP_OUTLANDS)
         {
             if (!sIndividualProgression->hasPassedProgression(player, PROGRESSION_NAXX40))

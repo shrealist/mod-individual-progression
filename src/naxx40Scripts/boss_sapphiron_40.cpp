@@ -188,7 +188,7 @@ public:
             events.ScheduleEvent(EVENT_TAIL_SWEEP, 10000);
             events.ScheduleEvent(EVENT_LIFE_DRAIN, 17000);
             events.ScheduleEvent(EVENT_BLIZZARD, 17000);
-            events.ScheduleEvent(EVENT_FLIGHT_START, 45000);
+            events.ScheduleEvent(EVENT_FLIGHT_START, 450000);
             events.ScheduleEvent(EVENT_HUNDRED_CLUB, 5000);
         }
 

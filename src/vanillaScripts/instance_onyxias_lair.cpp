@@ -19,6 +19,7 @@
 #include "ScriptedCreature.h"
 #include "SpellInfo.h"
 #include "onyxias_lair.h"
+#include <stdio.h>
 
 ObjectData const creatureData[] =
         {
@@ -57,7 +58,7 @@ public:
             switch (go->GetEntry())
             {
                 case GO_WHELP_SPAWNER:
-                    if (instance->GetDifficulty() == RAID_DIFFICULTY_10MAN_HEROIC)
+                    if (instance->GetDifficulty() == RAID_DIFFICULTY_25MAN_HEROIC)
                     {
                         go->CastSpell((Unit*)nullptr, 90003);
                     }
@@ -107,9 +108,9 @@ public:
         }
 
 
-        bool CheckAchievementCriteriaMeet(uint32 criteria_id, Player const*  /*source*/, Unit const*  /*target*/, uint32  /*miscvalue1*/) override
+        bool CheckAchievementCriteriaMeet(uint32 criteria_id, Player const*  player, Unit const*  /*target*/, uint32  /*miscvalue1*/) override
         {
-            if (instance->GetDifficulty() == RAID_DIFFICULTY_10MAN_HEROIC)
+            if (player->getLevel() < 80 && instance->GetDifficulty() == RAID_DIFFICULTY_25MAN_HEROIC)
             {
                 return false; // No achievements in Onyxia 40man
             }
@@ -136,7 +137,8 @@ public:
     {
         if (player->getLevel() < 80)
         {
-            player->SetRaidDifficulty(RAID_DIFFICULTY_10MAN_HEROIC);
+            player->SetRaidDifficulty(RAID_DIFFICULTY_25MAN_HEROIC);
+			printf("onyxia_entrance_trigger SetRaidDifficulty %d\n", RAID_DIFFICULTY_25MAN_HEROIC);
         }
         if (!sMapMgr->PlayerCannotEnter(249, player, true))
         {
@@ -154,23 +156,24 @@ public:
     void OnLoadSpellCustomAttr(SpellInfo* spellInfo) override
     {
         // TODO: This is currently overriding 10 man spells
+		printf("global_onyxia_tuning_script OnLoadSpellCustomAttr %d", spellInfo->Id);
         switch (spellInfo->Id)
         {
             case 18435: // Flame Breath
-                spellInfo->Effects[EFFECT_0].DieSides = 875;
-                spellInfo->Effects[EFFECT_0].BasePoints = 3062;
+                spellInfo->Effects[EFFECT_0].DieSides = 875 / 2;
+                spellInfo->Effects[EFFECT_0].BasePoints = 3062 / 2;
                 break;
             case 18500: // Wing Buffet
-                spellInfo->Effects[EFFECT_1].DieSides = 375;
-                spellInfo->Effects[EFFECT_1].BasePoints = 562;
+                spellInfo->Effects[EFFECT_1].DieSides = 375 / 2;
+                spellInfo->Effects[EFFECT_1].BasePoints = 562 / 2;
                 break;
             case 18392: // Fireball
-                spellInfo->Effects[EFFECT_0].DieSides = 601;
-                spellInfo->Effects[EFFECT_0].BasePoints = 1699;
+                spellInfo->Effects[EFFECT_0].DieSides = 601 / 2;
+                spellInfo->Effects[EFFECT_0].BasePoints = 1699 / 2;
                 break;
             case 17731: // Eruption
-                spellInfo->Effects[EFFECT_0].DieSides = 375;
-                spellInfo->Effects[EFFECT_0].BasePoints = 656;
+                spellInfo->Effects[EFFECT_0].DieSides = 375 / 2;
+                spellInfo->Effects[EFFECT_0].BasePoints = 656 / 2;
                 break;
             case 17086: // Breath
             case 17087:
@@ -258,8 +261,8 @@ public:
             case 18616:
             case 22267:
             case 22268:
-                spellInfo->Effects[EFFECT_0].DieSides = 451;
-                //spellInfo->Effects[EFFECT_0].BasePoints = 1274;
+                spellInfo->Effects[EFFECT_0].DieSides = 451 / 2;
+                spellInfo->Effects[EFFECT_0].BasePoints = 1274 / 2;
                 break;
                 // Onyxian Warder
             case 18958:
